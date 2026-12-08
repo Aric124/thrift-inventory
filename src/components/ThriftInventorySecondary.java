@@ -13,6 +13,37 @@ import components.thriftinventory.ThriftInventory;
 
 public abstract class ThriftInventorySecondary implements ThriftInventory {
     @Override
+    public int soldCount() {
+        int count = 0;
+        for (String name : this) {
+            if (this.isSold(name)) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    @Override
+    public int totalCost() {
+        int total = 0;
+        for (String name : this) {
+            total += this.cost(name);
+        }
+        return total;
+    }
+
+    @Override
+    public int stockValue() {
+        int total = 0;
+        for (String name : this) {
+            if (!this.isSold(name)) {
+                total += this.price(name);
+            }
+        }
+        return total;
+    }
+
+    @Override
     public int profit() {
         int total = 0;
         for (String name : this) {
