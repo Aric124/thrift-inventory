@@ -2,16 +2,15 @@ package components.thriftinventory;
 
 /**
  * Enhanced interface for ThriftInventory. Adds reporting methods that can be
- * built entirey from the kernel methods. Money is in cents.
+ * built entirely from the kernel methods. Money is in cents.
  */
-
 public interface ThriftInventory extends ThriftInventoryKernel {
 
     /**
      * Reports the number of items that have sold.
      *
      * @return the number of sold items in this
-     * @ensures soldCOunt = |{a a is in this where a.sold}|
+     * @ensures soldCount = |{a : a is in this where a.sold}|
      */
     int soldCount();
 
@@ -41,10 +40,10 @@ public interface ThriftInventory extends ThriftInventoryKernel {
     int profit();
 
     /**
-     * Rzeports the name of the sold item that made the most profit.
+     * Reports the name of the sold item that made the most profit.
      *
      * @return the name of the most profitable sold item
-     * @requires there is atleast one sold item in this
+     * @requires there is at least one sold item in this
      * @ensures bestSeller is the name of a sold item a in this such that for
      *          every sold item b in this, a.price - a.cost >= b.price - b.cost
      */
