@@ -1,0 +1,96 @@
+package components.thriftinventory;
+
+import components.queue.Queue;
+import components.queue.Queue1L;
+import components.simplewriter.SimpleWriter;
+import components.simplewriter.SimpleWriter1L;
+
+/**
+ * Use case 2: a {@code ThriftInventory} used as a <em>representation</em> of
+ * something else. Here it models a fantasy-game merchant's shelves. "Cost" is
+ * the gold the merchant paid the player for loot, "price" is what the merchant
+ * charges, and one unit is one gold coin instead of one cent. At closing time
+ * the sold items move from the shelves into a ledger, which is a second
+ * {@code ThriftInventory}.
+ */
+public final class GameMerchantDemo {
+
+    /**
+     * Private constructor so this utility class cannot be instantiated.
+     */
+    private GameMerchantDemo() {
+    }
+
+    /**
+     * Moves every sold item from {@code shop} into {@code ledger}.
+     *
+     * @param shop
+     *            the merchant's shelves
+     * @param ledger
+     *            the record of completed sales
+     * @updates shop, ledger
+     * @requires no name of a sold item in shop is already in ledger
+     * @ensures <pre>
+     * ledger = #ledger union {the sold items of #shop}  and
+     * shop = {the unsold items of #shop}
+     * </pre>
+     */
+    private static void closeOutDay(ThriftInventory shop,
+            ThriftInventory ledger) {
+        Queue<String> soldNames = new Queue1L<>();
+        for (String name : shop) {
+            if (shop.isSold(name)) {
+                soldNames.enqueue(name);
+            }
+        }
+        while (soldNames.length() > 0) {
+            String name = soldNames.dequeue();
+            ledger.add(name, shop.cost(name), shop.price(name));
+            ledger.markSold(name);
+            shop.remove(name);
+        }
+    }
+
+    /**
+     * Runs the demo.
+     *
+     * @param args
+     *            the command-line arguments; unused
+     */
+    public static void main(String[] args) {
+        SimpleWriter out = new SimpleWriter1L();
+        ThriftInventory shop = new ThriftInventory1L();
+        ThriftInventory ledger = new ThriftInventory1L();
+
+        // Morning: the player sells loot to the merchant (amounts in gold)
+        shop.add("Iron Sword", 50, 120);
+        shop.add("Health Potion", 5, 15);
+        shop.add("Elven Cloak", 200, 450);
+        shop.add("Cursed Ring", 30, 90);
+        shop.add("Dragon Scale", 300, 700);
+        out.println("Morning: " + shop.size() + " items worth "
+                + shop.stockValue() + " gold on the shelves");
+
+        // Afternoon: adventurers buy a few items
+        shop.markSold("Health Potion");
+        shop.markSold("Iron Sword");
+        shop.markSold("Dragon Scale");
+
+        // Evening: the guild confiscates the cursed ring
+        shop.remove("Cursed Ring");
+
+        out.println("Sold today: " + shop.soldCount());
+        out.println("Profit today: " + shop.profit() + " gold");
+        out.println("Best seller: " + shop.bestSeller());
+
+        // Closing time: archive the sales
+        closeOutDay(shop, ledger);
+
+        out.println("Left on the shelves: " + shop.size() + " item(s), worth "
+                + shop.stockValue() + " gold");
+        out.println("Ledger: " + ledger.size() + " completed sales, "
+                + ledger.profit() + " gold profit");
+
+        out.close();
+    }
+}

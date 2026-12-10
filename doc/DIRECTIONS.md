@@ -76,18 +76,18 @@ a few sentences per question would be ideal.
 > complete the portfolio project, how much better (or worse) do you think you
 > understand software development and why?
 
-<!-- TODO: discuss -->
+Before this project I didnt have much experience setting up a branch, or project like this on my own. Building this was different from the homework because it was from scratch and had to decide it by myself. I feel like I understand software development better mostly through fully building everything on my own.
 
 > Also, did the portfolio project surface any gaps in your own knowledge of
 > software development. If so, what are those gaps and how did you address them?
 
-<!-- TODO: discuss -->
+This project showed that I didnt fully understand how to make and run tests. For example building them for every situation and actually doing helped alot. Going through all the tests really showed me how much code there really is to write and went through the gaps.
 
 > Finally, as a part of completing the portfolio project, to what extent has
 > your perspective of software development changed, if at all? In other words,
 > is software development something you still enjoy? If not, why not?
 
-<!-- TODO: discuss -->
+I still enjoy software development but not sure if anythings changed. The part I liked most was was actually coming up with the idea because i had freedom to choose what i wanted. The part I found frustrating was actually figuring out how and what to start with.
 
 > One of the challenges of completing the portfolio project is picking up a lot
 > of skills on your own. Some of these skills are, of course, software skills.
@@ -95,26 +95,30 @@ a few sentences per question would be ideal.
 > this process. Therefore, the first question is what skills did you pick up
 > through this process?
 
-<!-- TODO: discuss -->
+Designed and implemented a layeded java componednt and enhanced the interfaced, abtract class, and used map/set based implementations
+
+I wrote JUnit testing suites covering routine, boundary and edge cases
 
 > The follow-up question is: could you rephrase these skills you picked up
 > as bullet points that you could put on a resume? Try it below.
 
-<!-- TODO: discuss -->
+- Used Git branching, commits, and pull requests; enforced code style with
+  Checkstyle.
+- Built two demo programs showing the component used standalone and as a model
+  for a different domain.
 
 > Next, how has working on this project affected your career trajectory?
 > In other words, do you now hate the topic you picked? Or, are you even more
 > interested in it? Both outcomes are valuable to your personal development.
 
-<!-- TODO: discuss -->
+Working on the thrift inventory idea made me more interested in project building. What Id like to keep exploring is building something that i enjoy and Id probably avoid making tests.
 
 > Finally, consider the skills you've picked up and your current career
 > trajectory. What are some things you could do to continue on your
 > career trajectory? Also, who are some mentors you could contact to help
 > you stay on your path?
 
-<!-- TODO: discuss -->
-
+To keep moving toward gradutaion I could keep working on my skills. People I could reach out to are professors or people at career fairs.
 ## Assignment Advice
 
 Broadly, this assignment may take anywhere from a few hours to over a full work
